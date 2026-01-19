@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_75e433b390c6bc97184b127bff309eaa {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+</head>
+<body>
+    
+    
+            <div class="folium-map" id="map_75e433b390c6bc97184b127bff309eaa" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_75e433b390c6bc97184b127bff309eaa = L.map(
+                "map_75e433b390c6bc97184b127bff309eaa",
+                {
+                    center: [39.8283, -98.5795],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 4,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_9cef4824c5bc88417ab88d4774f02364 = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 19,
+  "maxNativeZoom": 19,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_9cef4824c5bc88417ab88d4774f02364.addTo(map_75e433b390c6bc97184b127bff309eaa);
+        
+    
+            var circle_marker_c538b5a76bd9a31aa98f28030038f65e = L.circleMarker(
+                [41.8781, -87.6298],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 7.416432857142857, "stroke": true, "weight": 3}
+            ).addTo(map_75e433b390c6bc97184b127bff309eaa);
+        
+    
+        var popup_1de91dfeca5226c5ed409b8c675259f1 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_d65f10c2a30ed40d5c8e2833659555e2 = $(`<div id="html_d65f10c2a30ed40d5c8e2833659555e2" style="width: 100.0%; height: 100.0%;">                     <div style="width: 200px;">                         <h3 style="color: orange; margin: 0;">Chicago</h3>                         <p><strong>Avg Price:</strong> $741,643</p>                         <p><strong>Properties:</strong> 7</p>                     </div>                     </div>`)[0];
+                popup_1de91dfeca5226c5ed409b8c675259f1.setContent(html_d65f10c2a30ed40d5c8e2833659555e2);
+            
+        
+
+        circle_marker_c538b5a76bd9a31aa98f28030038f65e.bindPopup(popup_1de91dfeca5226c5ed409b8c675259f1)
+        ;
+
+        
+    
+    
+            circle_marker_c538b5a76bd9a31aa98f28030038f65e.bindTooltip(
+                `<div>
+                     Chicago: $741,643
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_7ec6f15e12f8aa8a1c33ff3320c7c6b8 = L.marker(
+                [41.8781, -87.6298],
+                {
+}
+            ).addTo(map_75e433b390c6bc97184b127bff309eaa);
+        
+    
+            var div_icon_c4a23a95462e29ae5f3e7aa0ab488124 = L.divIcon({
+  "html": "\u003cdiv style=\"font-weight: bold; color: orange;\"\u003eChicago\u003c/div\u003e",
+  "className": "empty",
+});
+        
+    
+            marker_7ec6f15e12f8aa8a1c33ff3320c7c6b8.bindTooltip(
+                `<div>
+                     Chicago
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_7ec6f15e12f8aa8a1c33ff3320c7c6b8.setIcon(div_icon_c4a23a95462e29ae5f3e7aa0ab488124);
+            
+    
+            var circle_marker_e4aa272002a03eec4295a7d39fd18963 = L.circleMarker(
+                [34.0522, -118.2437],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8.14385, "stroke": true, "weight": 3}
+            ).addTo(map_75e433b390c6bc97184b127bff309eaa);
+        
+    
+        var popup_407de33a47eca4f6796aed4638e1b4b7 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_febfd39d5995f64214940ad4017c869d = $(`<div id="html_febfd39d5995f64214940ad4017c869d" style="width: 100.0%; height: 100.0%;">                     <div style="width: 200px;">                         <h3 style="color: red; margin: 0;">Los-Angeles</h3>                         <p><strong>Avg Price:</strong> $814,385</p>                         <p><strong>Properties:</strong> 14</p>                     </div>                     </div>`)[0];
+                popup_407de33a47eca4f6796aed4638e1b4b7.setContent(html_febfd39d5995f64214940ad4017c869d);
+            
+        
+
+        circle_marker_e4aa272002a03eec4295a7d39fd18963.bindPopup(popup_407de33a47eca4f6796aed4638e1b4b7)
+        ;
+
+        
+    
+    
+            circle_marker_e4aa272002a03eec4295a7d39fd18963.bindTooltip(
+                `<div>
+                     Los-Angeles: $814,385
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_b829a97fcd6b6f68aabd77e33494db4c = L.marker(
+                [34.0522, -118.2437],
+                {
+}
+            ).addTo(map_75e433b390c6bc97184b127bff309eaa);
+        
+    
+            var div_icon_2795d313c5d5d837e455c7ee4f8394f7 = L.divIcon({
+  "html": "\u003cdiv style=\"font-weight: bold; color: red;\"\u003eLos-Angeles\u003c/div\u003e",
+  "className": "empty",
+});
+        
+    
+            marker_b829a97fcd6b6f68aabd77e33494db4c.bindTooltip(
+                `<div>
+                     Los-Angeles
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_b829a97fcd6b6f68aabd77e33494db4c.setIcon(div_icon_2795d313c5d5d837e455c7ee4f8394f7);
+            
+    
+            var circle_marker_76de239a12ce839f979e78ad9834f9b9 = L.circleMarker(
+                [25.7617, -80.1918],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6.33238625, "stroke": true, "weight": 3}
+            ).addTo(map_75e433b390c6bc97184b127bff309eaa);
+        
+    
+        var popup_b5d21e9e81da4fe3663d0c28331bbc13 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_fa29f3faa76418cf04177625530aae4c = $(`<div id="html_fa29f3faa76418cf04177625530aae4c" style="width: 100.0%; height: 100.0%;">                     <div style="width: 200px;">                         <h3 style="color: orange; margin: 0;">Miami</h3>                         <p><strong>Avg Price:</strong> $633,239</p>                         <p><strong>Properties:</strong> 8</p>                     </div>                     </div>`)[0];
+                popup_b5d21e9e81da4fe3663d0c28331bbc13.setContent(html_fa29f3faa76418cf04177625530aae4c);
+            
+        
+
+        circle_marker_76de239a12ce839f979e78ad9834f9b9.bindPopup(popup_b5d21e9e81da4fe3663d0c28331bbc13)
+        ;
+
+        
+    
+    
+            circle_marker_76de239a12ce839f979e78ad9834f9b9.bindTooltip(
+                `<div>
+                     Miami: $633,239
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_4d1999149a63e04c381a1325dad85ddb = L.marker(
+                [25.7617, -80.1918],
+                {
+}
+            ).addTo(map_75e433b390c6bc97184b127bff309eaa);
+        
+    
+            var div_icon_053f4886748255c8b5d41cb57ecf9ce8 = L.divIcon({
+  "html": "\u003cdiv style=\"font-weight: bold; color: orange;\"\u003eMiami\u003c/div\u003e",
+  "className": "empty",
+});
+        
+    
+            marker_4d1999149a63e04c381a1325dad85ddb.bindTooltip(
+                `<div>
+                     Miami
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_4d1999149a63e04c381a1325dad85ddb.setIcon(div_icon_053f4886748255c8b5d41cb57ecf9ce8);
+            
+    
+            var circle_marker_c0e5953a2e4753bc46fb7cc61249503f = L.circleMarker(
+                [40.7128, -74.006],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.6, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8.45321, "stroke": true, "weight": 3}
+            ).addTo(map_75e433b390c6bc97184b127bff309eaa);
+        
+    
+        var popup_8678a3a12afd4ed501262339d7d8346e = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_1b9c1f1b8e4c07006bdccb99347b990a = $(`<div id="html_1b9c1f1b8e4c07006bdccb99347b990a" style="width: 100.0%; height: 100.0%;">                     <div style="width: 200px;">                         <h3 style="color: red; margin: 0;">New-York</h3>                         <p><strong>Avg Price:</strong> $845,321</p>                         <p><strong>Properties:</strong> 12</p>                     </div>                     </div>`)[0];
+                popup_8678a3a12afd4ed501262339d7d8346e.setContent(html_1b9c1f1b8e4c07006bdccb99347b990a);
+            
+        
+
+        circle_marker_c0e5953a2e4753bc46fb7cc61249503f.bindPopup(popup_8678a3a12afd4ed501262339d7d8346e)
+        ;
+
+        
+    
+    
+            circle_marker_c0e5953a2e4753bc46fb7cc61249503f.bindTooltip(
+                `<div>
+                     New-York: $845,321
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_0731d0b3ffcb4af5ddaa420887be8f05 = L.marker(
+                [40.7128, -74.006],
+                {
+}
+            ).addTo(map_75e433b390c6bc97184b127bff309eaa);
+        
+    
+            var div_icon_0b9233524a3c329edb3197f606acda20 = L.divIcon({
+  "html": "\u003cdiv style=\"font-weight: bold; color: red;\"\u003eNew-York\u003c/div\u003e",
+  "className": "empty",
+});
+        
+    
+            marker_0731d0b3ffcb4af5ddaa420887be8f05.bindTooltip(
+                `<div>
+                     New-York
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_0731d0b3ffcb4af5ddaa420887be8f05.setIcon(div_icon_0b9233524a3c329edb3197f606acda20);
+            
+</script>
+</html>

@@ -1,0 +1,77 @@
+2025-08-22 15:23:16,116 - INFO - Database initialized successfully
+2025-08-22 15:24:12,264 - INFO - Cleaned 41 valid records from 41 total
+2025-08-22 15:24:12,623 - INFO - Model saved with R²: -0.225
+2025-08-22 15:24:42,924 - INFO - Database initialized successfully
+2025-08-22 15:24:42,925 - INFO - Scheduler started
+2025-08-22 15:24:42,926 - INFO - Web application starting
+2025-08-22 15:24:42,926 - INFO - Starting daily scraping task
+2025-08-22 15:24:42,934 - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.8.192:5000
+2025-08-22 15:24:42,934 - INFO - [33mPress CTRL+C to quit[0m
+2025-08-22 15:24:46,938 - INFO - Saved 43 listings to database
+2025-08-22 15:24:46,938 - INFO - Model retraining started
+2025-08-22 15:24:47,038 - INFO - Model retraining completed. R²: -0.238
+2025-08-22 15:24:56,402 - INFO - 127.0.0.1 - - [22/Aug/2025 15:24:56] "GET / HTTP/1.1" 200 -
+2025-08-22 15:25:14,487 - INFO - 127.0.0.1 - - [22/Aug/2025 15:25:14] "GET /advanced-form HTTP/1.1" 200 -
+2025-08-22 15:25:52,772 - INFO - 127.0.0.1 - - [22/Aug/2025 15:25:52] "[35m[1mPOST /advanced-predict HTTP/1.1[0m" 500 -
+2025-08-22 15:25:54,340 - INFO - 127.0.0.1 - - [22/Aug/2025 15:25:54] "[35m[1mPOST /advanced-predict HTTP/1.1[0m" 500 -
+2025-08-22 15:25:55,362 - INFO - 127.0.0.1 - - [22/Aug/2025 15:25:55] "[35m[1mPOST /advanced-predict HTTP/1.1[0m" 500 -
+2025-08-22 15:25:57,351 - INFO - 127.0.0.1 - - [22/Aug/2025 15:25:57] "[35m[1mPOST /advanced-predict HTTP/1.1[0m" 500 -
+2025-08-22 15:25:58,969 - INFO - 127.0.0.1 - - [22/Aug/2025 15:25:58] "[35m[1mPOST /advanced-predict HTTP/1.1[0m" 500 -
+2025-08-22 15:27:05,068 - INFO - 127.0.0.1 - - [22/Aug/2025 15:27:05] "[35m[1mPOST /advanced-predict HTTP/1.1[0m" 500 -
+2025-08-22 15:27:06,010 - INFO - 127.0.0.1 - - [22/Aug/2025 15:27:06] "[35m[1mPOST /advanced-predict HTTP/1.1[0m" 500 -
+2025-08-22 15:29:15,601 - INFO - 127.0.0.1 - - [22/Aug/2025 15:29:15] "[33mGET /.well-known/appspecific/com.chrome.devtools.json HTTP/1.1[0m" 404 -
+2025-08-22 15:29:21,606 - INFO - 127.0.0.1 - - [22/Aug/2025 15:29:21] "GET /advanced-form HTTP/1.1" 200 -
+2025-08-22 15:29:21,912 - INFO - 127.0.0.1 - - [22/Aug/2025 15:29:21] "[33mGET /.well-known/appspecific/com.chrome.devtools.json HTTP/1.1[0m" 404 -
+2025-08-22 15:29:25,692 - INFO - 127.0.0.1 - - [22/Aug/2025 15:29:25] "[35m[1mPOST /advanced-predict HTTP/1.1[0m" 500 -
+2025-08-22 15:56:58,066 - INFO - Database initialized successfully
+2025-08-22 15:56:58,066 - INFO - Scheduler started
+2025-08-22 15:56:58,067 - INFO - Web application starting
+2025-08-22 15:56:58,067 - INFO - Starting daily scraping task
+2025-08-22 15:56:58,074 - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.8.192:5000
+2025-08-22 15:56:58,074 - INFO - [33mPress CTRL+C to quit[0m
+2025-08-22 15:57:02,078 - INFO - Saved 29 listings to database
+2025-08-22 15:57:02,079 - INFO - Model retraining started
+2025-08-22 15:57:02,174 - INFO - Model retraining completed. R²: -0.583
+2025-08-22 15:57:21,377 - INFO - 127.0.0.1 - - [22/Aug/2025 15:57:21] "GET /advanced-form HTTP/1.1" 200 -
+2025-08-22 15:57:39,292 - INFO - 127.0.0.1 - - [22/Aug/2025 15:57:39] "POST /advanced-predict HTTP/1.1" 200 -
+2025-08-22 16:01:18,701 - INFO - 127.0.0.1 - - [22/Aug/2025 16:01:18] "POST /advanced-predict HTTP/1.1" 200 -
+2025-08-22 16:48:06,887 - INFO - Database initialized successfully
+2025-08-22 16:48:06,889 - INFO - Scheduler started
+2025-08-22 16:48:06,889 - INFO - Web application starting
+2025-08-22 16:48:06,890 - INFO - Starting daily scraping task
+2025-08-22 16:48:06,901 - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.8.192:5000
+2025-08-22 16:48:06,901 - INFO - [33mPress CTRL+C to quit[0m
+2025-08-22 16:48:10,900 - INFO - Saved 41 listings to database
+2025-08-22 16:48:10,900 - INFO - Model retraining started
+2025-08-22 16:48:11,004 - INFO - Model retraining completed. R²: -0.363
+2025-08-22 16:48:47,391 - INFO - 127.0.0.1 - - [22/Aug/2025 16:48:47] "GET / HTTP/1.1" 200 -
+2025-08-22 16:49:03,201 - INFO - 127.0.0.1 - - [22/Aug/2025 16:49:03] "GET /advanced-form HTTP/1.1" 200 -
+2025-08-22 16:49:17,836 - INFO - 127.0.0.1 - - [22/Aug/2025 16:49:17] "POST /advanced-predict HTTP/1.1" 200 -
+2025-08-22 16:49:26,920 - INFO - 127.0.0.1 - - [22/Aug/2025 16:49:26] "POST /advanced-predict HTTP/1.1" 200 -
+2025-08-22 17:08:04,496 - INFO - Database initialized successfully
+2025-08-22 17:08:04,497 - INFO - Scheduler started
+2025-08-22 17:08:04,498 - INFO - Web application starting
+2025-08-22 17:08:04,498 - INFO - Starting daily scraping task
+2025-08-22 17:08:04,509 - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.8.192:5000
+2025-08-22 17:08:04,509 - INFO - [33mPress CTRL+C to quit[0m
+2025-08-22 17:08:08,509 - INFO - Saved 47 listings to database
+2025-08-22 17:08:08,510 - INFO - Model retraining started
+2025-08-22 17:08:08,625 - INFO - Model retraining completed. R²: -0.186
+2025-08-22 17:08:22,289 - INFO - 127.0.0.1 - - [22/Aug/2025 17:08:22] "GET / HTTP/1.1" 200 -
+2025-08-22 17:09:28,879 - INFO - 127.0.0.1 - - [22/Aug/2025 17:09:28] "POST /predict HTTP/1.1" 200 -
+2025-08-22 17:09:35,416 - INFO - 127.0.0.1 - - [22/Aug/2025 17:09:35] "GET /advanced-form HTTP/1.1" 200 -
+2025-08-22 17:09:42,075 - INFO - 127.0.0.1 - - [22/Aug/2025 17:09:42] "POST /advanced-predict HTTP/1.1" 200 -
+2025-08-22 17:16:43,948 - INFO - 127.0.0.1 - - [22/Aug/2025 17:16:43] "GET /advanced-form HTTP/1.1" 200 -
+2025-08-22 17:48:08,390 - INFO - 127.0.0.1 - - [22/Aug/2025 17:48:08] "GET /advanced-form HTTP/1.1" 200 -

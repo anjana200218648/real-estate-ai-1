@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>🏠 Advanced Price Prediction</title>
+    <style>
+        .advanced-form {
+            max-width: 600px;
+            margin: 20px auto;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .form-group {
+            margin: 15px 0;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        input, select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        .form-row {
+            display: flex;
+            gap: 15px;
+        }
+        .form-row .form-group {
+            flex: 1;
+        }
+        button {
+            background: #3498db;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            width: 100%;
+        }
+        .result {
+            margin-top: 20px;
+            padding: 20px;
+            background: #e8f4fc;
+            border-radius: 5px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="advanced-form">
+        <h1>🏠 Advanced Price Prediction</h1>
+        
+        <div class="form-row">
+            <div class="form-group">
+                <label>City:</label>
+                <select id="city">
+                    <option value="new-york">New York</option>
+                    <option value="los-angeles">Los Angeles</option>
+                    <option value="chicago">Chicago</option>
+                    <option value="miami">Miami</option>
+                    <option value="san-francisco">San Francisco</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label>Property Type:</label>
+                <select id="propertyType">
+                    <option value="house">House</option>
+                    <option value="condo">Condo</option>
+                    <option value="townhouse">Townhouse</option>
+                    <option value="apartment">Apartment</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label>Bedrooms:</label>
+                <input type="number" id="bedrooms" value="3" min="1" max="10">
+            </div>
+            
+            <div class="form-group">
+                <label>Bathrooms:</label>
+                <input type="number" id="bathrooms" value="2" min="1" max="10" step="0.5">
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label>Square Footage:</label>
+                <input type="number" id="sqft" value="2000" min="500" max="10000">
+            </div>
+            
+            <div class="form-group">
+                <label>Lot Size (sqft):</label>
+                <input type="number" id="lotSize" value="5000" min="1000" max="50000">
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label>Year Built:</label>
+                <input type="number" id="yearBuilt" value="2000" min="1800" max="2024">
+            </div>
+            
+            <div class="form-group">
+                <label>School Score (1-10):</label>
+                <input type="number" id="schoolScore" value="8.0" min="1" max="10" step="0.1">
+            </div>
+        </div>
+
+        <button onclick="advancedPredict()">Predict Price</button>
+
+        <div id="advancedResult" class="result" style="display: none;">
+            <h3>Predicted Price:</h3>
+            <div style="font-size: 24px; font-weight: bold; color: #27ae60;" id="advancedPrice">$0</div>
+            <p id="predictionDetails"></p>
+        </div>
+    </div>
+
+    <script>
+        async function advancedPredict() {
+            const inputData = {
+                bedrooms: document.getElementById('bedrooms').value,
+                bathrooms: document.getElementById('bathrooms').value,
+                sqft: document.getElementById('sqft').value,
+                lot_size: document.getElementById('lotSize').value,
+                year_built: document.getElementById('yearBuilt').value,
+                school_score: document.getElementById('schoolScore').value,
+                property_type: document.getElementById('propertyType').value,
+                city: document.getElementById('city').value
+            };
+
+            const response = await fetch('/advanced-predict', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(inputData)
+            });
+
+            const data = await response.json();
+            
+            if (data.error) {
+                document.getElementById('advancedResult').innerHTML = `
+                    <h3>Error:</h3>
+                    <p>${data.error}</p>
+                `;
+            } else {
+                document.getElementById('advancedPrice').textContent = 
+                    '$' + data.predicted_price.toLocaleString();
+                document.getElementById('predictionDetails').textContent = 
+                    `Using ${data.model_type} model`;
+                document.getElementById('advancedResult').style.display = 'block';
+            }
+        }
+    </script>
+</body>
+</html>

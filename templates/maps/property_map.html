@@ -1,0 +1,1677 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_b83357015957224affc4657534492c4c {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.1.0/leaflet.markercluster.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.1.0/MarkerCluster.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.1.0/MarkerCluster.Default.css"/>
+    <script src="https://cdn.jsdelivr.net/gh/python-visualization/folium@main/folium/templates/leaflet_heat.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/ljagis/leaflet-measure@2.1.7/dist/leaflet-measure.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ljagis/leaflet-measure@2.1.7/dist/leaflet-measure.min.css"/>
+    <script src="https://cdn.jsdelivr.net/npm/leaflet.fullscreen@3.0.0/Control.FullScreen.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet.fullscreen@3.0.0/Control.FullScreen.css"/>
+</head>
+<body>
+    
+    
+            <div class="folium-map" id="map_b83357015957224affc4657534492c4c" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_b83357015957224affc4657534492c4c = L.map(
+                "map_b83357015957224affc4657534492c4c",
+                {
+                    center: [39.8283, -98.5795],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 4,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_f5f0be324b8579d9d569050fc98c8248 = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 19,
+  "maxNativeZoom": 19,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_f5f0be324b8579d9d569050fc98c8248.addTo(map_b83357015957224affc4657534492c4c);
+        
+    
+            var tile_layer_207121d97eb71c8414bec36a7b30c7bd = L.tileLayer(
+                "Stamen Terrain",
+                {
+  "minZoom": 0,
+  "maxZoom": 18,
+  "maxNativeZoom": 18,
+  "noWrap": false,
+  "attribution": "Stamen Terrain",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_207121d97eb71c8414bec36a7b30c7bd.addTo(map_b83357015957224affc4657534492c4c);
+        
+    
+            var tile_layer_0e72053cb090d42ce1f8904ebf0b1e36 = L.tileLayer(
+                "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 20,
+  "maxNativeZoom": 20,
+  "noWrap": false,
+  "attribution": "CartoDB Positron",
+  "subdomains": "abcd",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_0e72053cb090d42ce1f8904ebf0b1e36.addTo(map_b83357015957224affc4657534492c4c);
+        
+    
+            var layer_control_6d599e85eb70784de6daf780ed887183_layers = {
+                base_layers : {
+                    "openstreetmap" : tile_layer_f5f0be324b8579d9d569050fc98c8248,
+                    "stamenterrain" : tile_layer_207121d97eb71c8414bec36a7b30c7bd,
+                    "cartodbpositron" : tile_layer_0e72053cb090d42ce1f8904ebf0b1e36,
+                },
+                overlays :  {
+                    "All Properties" : marker_cluster_e95f0e8363d93041095756666a66a3bc,
+                    "Price Heatmap" : heat_map_3312cf9491fe5b1f29695df58c88720c,
+                },
+            };
+            let layer_control_6d599e85eb70784de6daf780ed887183 = L.control.layers(
+                layer_control_6d599e85eb70784de6daf780ed887183_layers.base_layers,
+                layer_control_6d599e85eb70784de6daf780ed887183_layers.overlays,
+                {
+  "position": "topright",
+  "collapsed": true,
+  "autoZIndex": true,
+}
+            ).addTo(map_b83357015957224affc4657534492c4c);
+
+        
+    
+            var marker_cluster_e95f0e8363d93041095756666a66a3bc = L.markerClusterGroup(
+                {
+}
+            );
+        
+    
+            var marker_7924fb201a96475d9a47e0817f9cb614 = L.marker(
+                [40.74959667346448, -74.09209379463034],
+                {
+}
+            ).addTo(marker_cluster_e95f0e8363d93041095756666a66a3bc);
+        
+    
+            var icon_400be8970d749de59953f348c9ff67f9 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "home",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_a3d8f64580639ae4faa4c6065df6cc3c = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_9ddc88c5bf6d3b5ea1084eb8fef838b1 = $(`<div id="html_9ddc88c5bf6d3b5ea1084eb8fef838b1" style="width: 100.0%; height: 100.0%;">             <div style="width: 250px;">                 <h3 style="color: orange; margin: 5px 0;">🏠 New-York</h3>                 <p><strong>Price:</strong> $547,762</p>                 <p><strong>Address:</strong> 564 Oak St, New-York</p>                 <p><strong>Details:</strong> 2 bd, 2 ba, 2247 sqft</p>                 <p><strong>Date:</strong> 2025-08-22</p>             </div>             </div>`)[0];
+                popup_a3d8f64580639ae4faa4c6065df6cc3c.setContent(html_9ddc88c5bf6d3b5ea1084eb8fef838b1);
+            
+        
+
+        marker_7924fb201a96475d9a47e0817f9cb614.bindPopup(popup_a3d8f64580639ae4faa4c6065df6cc3c)
+        ;
+
+        
+    
+    
+            marker_7924fb201a96475d9a47e0817f9cb614.bindTooltip(
+                `<div>
+                     $547,762 - New-York
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_7924fb201a96475d9a47e0817f9cb614.setIcon(icon_400be8970d749de59953f348c9ff67f9);
+            
+    
+            var marker_f4ab9780fe8a28883740a83cc01a40f9 = L.marker(
+                [40.781662077009656, -73.94308541837148],
+                {
+}
+            ).addTo(marker_cluster_e95f0e8363d93041095756666a66a3bc);
+        
+    
+            var icon_81dbb9309855a76849df03edc8bb03ae = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "home",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_ba22c50f59102561d32e2a732d36ee4a = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_145af478e8dcfe08f6eceb144e8561fe = $(`<div id="html_145af478e8dcfe08f6eceb144e8561fe" style="width: 100.0%; height: 100.0%;">             <div style="width: 250px;">                 <h3 style="color: green; margin: 5px 0;">🏠 New-York</h3>                 <p><strong>Price:</strong> $374,240</p>                 <p><strong>Address:</strong> 620 Maple St, New-York</p>                 <p><strong>Details:</strong> 2 bd, 4 ba, 2709 sqft</p>                 <p><strong>Date:</strong> 2025-08-22</p>             </div>             </div>`)[0];
+                popup_ba22c50f59102561d32e2a732d36ee4a.setContent(html_145af478e8dcfe08f6eceb144e8561fe);
+            
+        
+
+        marker_f4ab9780fe8a28883740a83cc01a40f9.bindPopup(popup_ba22c50f59102561d32e2a732d36ee4a)
+        ;
+
+        
+    
+    
+            marker_f4ab9780fe8a28883740a83cc01a40f9.bindTooltip(
+                `<div>
+                     $374,240 - New-York
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_f4ab9780fe8a28883740a83cc01a40f9.setIcon(icon_81dbb9309855a76849df03edc8bb03ae);
+            
+    
+            var marker_cc46f359b0819193622bb95b669b0053 = L.marker(
+                [40.77350324863285, -73.96386032627348],
+                {
+}
+            ).addTo(marker_cluster_e95f0e8363d93041095756666a66a3bc);
+        
+    
+            var icon_2d0d550a1cd84f700d8e43cf4a3526fa = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "home",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_f8920fb30acab95e1807842aa045942f = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_1a3e3f8114251339fae3174da862d8a8 = $(`<div id="html_1a3e3f8114251339fae3174da862d8a8" style="width: 100.0%; height: 100.0%;">             <div style="width: 250px;">                 <h3 style="color: orange; margin: 5px 0;">🏠 New-York</h3>                 <p><strong>Price:</strong> $667,950</p>                 <p><strong>Address:</strong> 227 Oak St, New-York</p>                 <p><strong>Details:</strong> 1 bd, 1 ba, 1625 sqft</p>                 <p><strong>Date:</strong> 2025-08-22</p>             </div>             </div>`)[0];
+                popup_f8920fb30acab95e1807842aa045942f.setContent(html_1a3e3f8114251339fae3174da862d8a8);
+            
+        
+
+        marker_cc46f359b0819193622bb95b669b0053.bindPopup(popup_f8920fb30acab95e1807842aa045942f)
+        ;
+
+        
+    
+    
+            marker_cc46f359b0819193622bb95b669b0053.bindTooltip(
+                `<div>
+                     $667,950 - New-York
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_cc46f359b0819193622bb95b669b0053.setIcon(icon_2d0d550a1cd84f700d8e43cf4a3526fa);
+            
+    
+            var marker_8a2ebf61dbf51785367af1b72fce1d73 = L.marker(
+                [40.69364039981894, -73.98226522432498],
+                {
+}
+            ).addTo(marker_cluster_e95f0e8363d93041095756666a66a3bc);
+        
+    
+            var icon_19a0d62ba1697dbf40dc6582d5cf2afd = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "home",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_63a546cfaea46e1d3b7dd3ebbd7192ec = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_db10ccbcdd846bcb6c0460463d174296 = $(`<div id="html_db10ccbcdd846bcb6c0460463d174296" style="width: 100.0%; height: 100.0%;">             <div style="width: 250px;">                 <h3 style="color: red; margin: 5px 0;">🏠 New-York</h3>                 <p><strong>Price:</strong> $1,087,141</p>                 <p><strong>Address:</strong> 868 Oak St, New-York</p>                 <p><strong>Details:</strong> 5 bd, 4 ba, 1708 sqft</p>                 <p><strong>Date:</strong> 2025-08-22</p>             </div>             </div>`)[0];
+                popup_63a546cfaea46e1d3b7dd3ebbd7192ec.setContent(html_db10ccbcdd846bcb6c0460463d174296);
+            
+        
+
+        marker_8a2ebf61dbf51785367af1b72fce1d73.bindPopup(popup_63a546cfaea46e1d3b7dd3ebbd7192ec)
+        ;
+
+        
+    
+    
+            marker_8a2ebf61dbf51785367af1b72fce1d73.bindTooltip(
+                `<div>
+                     $1,087,141 - New-York
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_8a2ebf61dbf51785367af1b72fce1d73.setIcon(icon_19a0d62ba1697dbf40dc6582d5cf2afd);
+            
+    
+            var marker_ce157afcd2b6a42e27764ff9c9b0ea8b = L.marker(
+                [40.74610710990277, -74.0213001200208],
+                {
+}
+            ).addTo(marker_cluster_e95f0e8363d93041095756666a66a3bc);
+        
+    
+            var icon_cc02a90b6b6a0f6da94d7676b59505fa = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "home",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_49462c9721b63c80287d2a86a312b63f = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_2f6fe30a90c012d0d0886c69ddb097b8 = $(`<div id="html_2f6fe30a90c012d0d0886c69ddb097b8" style="width: 100.0%; height: 100.0%;">             <div style="width: 250px;">                 <h3 style="color: orange; margin: 5px 0;">🏠 New-York</h3>                 <p><strong>Price:</strong> $989,667</p>                 <p><strong>Address:</strong> 417 Main St, New-York</p>                 <p><strong>Details:</strong> 3 bd, 3 ba, 1688 sqft</p>                 <p><strong>Date:</strong> 2025-08-22</p>             </div>             </div>`)[0];
+                popup_49462c9721b63c80287d2a86a312b63f.setContent(html_2f6fe30a90c012d0d0886c69ddb097b8);
+            
+        
+
+        marker_ce157afcd2b6a42e27764ff9c9b0ea8b.bindPopup(popup_49462c9721b63c80287d2a86a312b63f)
+        ;
+
+        
+    
+    
+            marker_ce157afcd2b6a42e27764ff9c9b0ea8b.bindTooltip(
+                `<div>
+                     $989,667 - New-York
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_ce157afcd2b6a42e27764ff9c9b0ea8b.setIcon(icon_cc02a90b6b6a0f6da94d7676b59505fa);
+            
+    
+            var marker_c9243617d79072b81588d9383ed3d0f1 = L.marker(
+                [40.75697692918688, -73.97761757429276],
+                {
+}
+            ).addTo(marker_cluster_e95f0e8363d93041095756666a66a3bc);
+        
+    
+            var icon_47d3556a456132055839c500b7e6a8d5 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "home",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_5ce8de54a105f166e4e26d404f8fe9c3 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_7549a9071fa052186dd6b41df94f3a31 = $(`<div id="html_7549a9071fa052186dd6b41df94f3a31" style="width: 100.0%; height: 100.0%;">             <div style="width: 250px;">                 <h3 style="color: red; margin: 5px 0;">🏠 New-York</h3>                 <p><strong>Price:</strong> $1,079,936</p>                 <p><strong>Address:</strong> 663 Main St, New-York</p>                 <p><strong>Details:</strong> 3 bd, 2 ba, 1324 sqft</p>                 <p><strong>Date:</strong> 2025-08-22</p>             </div>             </div>`)[0];
+                popup_5ce8de54a105f166e4e26d404f8fe9c3.setContent(html_7549a9071fa052186dd6b41df94f3a31);
+            
+        
+
+        marker_c9243617d79072b81588d9383ed3d0f1.bindPopup(popup_5ce8de54a105f166e4e26d404f8fe9c3)
+        ;
+
+        
+    
+    
+            marker_c9243617d79072b81588d9383ed3d0f1.bindTooltip(
+                `<div>
+                     $1,079,936 - New-York
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_c9243617d79072b81588d9383ed3d0f1.setIcon(icon_47d3556a456132055839c500b7e6a8d5);
+            
+    
+            var marker_725e88e6bef50bcaa194896fb05ce30d = L.marker(
+                [40.74276138891167, -73.93410476852762],
+                {
+}
+            ).addTo(marker_cluster_e95f0e8363d93041095756666a66a3bc);
+        
+    
+            var icon_33bb9f37fbc71ee2fa07a29ffc6a1abe = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "home",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_0d26c8b2fedba377f1f8a4fb654ab3ff = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_7016f6931b4e3dbe7f0f9de6cfae1a46 = $(`<div id="html_7016f6931b4e3dbe7f0f9de6cfae1a46" style="width: 100.0%; height: 100.0%;">             <div style="width: 250px;">                 <h3 style="color: orange; margin: 5px 0;">🏠 New-York</h3>                 <p><strong>Price:</strong> $562,290</p>                 <p><strong>Address:</strong> 990 Oak St, New-York</p>                 <p><strong>Details:</strong> 5 bd, 4 ba, 2296 sqft</p>                 <p><strong>Date:</strong> 2025-08-22</p>             </div>             </div>`)[0];
+                popup_0d26c8b2fedba377f1f8a4fb654ab3ff.setContent(html_7016f6931b4e3dbe7f0f9de6cfae1a46);
+            
+        
+
+        marker_725e88e6bef50bcaa194896fb05ce30d.bindPopup(popup_0d26c8b2fedba377f1f8a4fb654ab3ff)
+        ;
+
+        
+    
+    
+            marker_725e88e6bef50bcaa194896fb05ce30d.bindTooltip(
+                `<div>
+                     $562,290 - New-York
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_725e88e6bef50bcaa194896fb05ce30d.setIcon(icon_33bb9f37fbc71ee2fa07a29ffc6a1abe);
+            
+    
+            var marker_3bac467234d6dd44c103b469e28853ab = L.marker(
+                [40.80986447950346, -73.92497044169029],
+                {
+}
+            ).addTo(marker_cluster_e95f0e8363d93041095756666a66a3bc);
+        
+    
+            var icon_92b8c92c05f3de19f624dd9bb78322e2 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "home",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_379e104446606edb1bc178ee17ae59fe = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_498d21a110ee2ae4bd8c91099b91926e = $(`<div id="html_498d21a110ee2ae4bd8c91099b91926e" style="width: 100.0%; height: 100.0%;">             <div style="width: 250px;">                 <h3 style="color: red; margin: 5px 0;">🏠 New-York</h3>                 <p><strong>Price:</strong> $1,182,552</p>                 <p><strong>Address:</strong> 366 Oak St, New-York</p>                 <p><strong>Details:</strong> 5 bd, 2 ba, 1414 sqft</p>                 <p><strong>Date:</strong> 2025-08-22</p>             </div>             </div>`)[0];
+                popup_379e104446606edb1bc178ee17ae59fe.setContent(html_498d21a110ee2ae4bd8c91099b91926e);
+            
+        
+
+        marker_3bac467234d6dd44c103b469e28853ab.bindPopup(popup_379e104446606edb1bc178ee17ae59fe)
+        ;
+
+        
+    
+    
+            marker_3bac467234d6dd44c103b469e28853ab.bindTooltip(
+                `<div>
+                     $1,182,552 - New-York
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_3bac467234d6dd44c103b469e28853ab.setIcon(icon_92b8c92c05f3de19f624dd9bb78322e2);
+            
+    
+            var marker_e9bf9b10b355c7fb028a0b0e584f3174 = L.marker(
+                [40.8006022129673, -73.99635894110479],
+                {
+}
+            ).addTo(marker_cluster_e95f0e8363d93041095756666a66a3bc);
+        
+    
+            var icon_c8d05e95e3f7ff6a9479e7883de159dc = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "home",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_95148fc5ce018064d0b3aabd0f0f1aee = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_8af2917e5b3495d4623c7ce474cb280a = $(`<div id="html_8af2917e5b3495d4623c7ce474cb280a" style="width: 100.0%; height: 100.0%;">             <div style="width: 250px;">                 <h3 style="color: red; margin: 5px 0;">🏠 New-York</h3>                 <p><strong>Price:</strong> $1,000,116</p>                 <p><strong>Address:</strong> 685 Cedar St, New-York</p>                 <p><strong>Details:</strong> 5 bd, 1 ba, 2866 sqft</p>                 <p><strong>Date:</strong> 2025-08-22</p>             </div>             </div>`)[0];
+                popup_95148fc5ce018064d0b3aabd0f0f1aee.setContent(html_8af2917e5b3495d4623c7ce474cb280a);
+            
+        
+
+        marker_e9bf9b10b355c7fb028a0b0e584f3174.bindPopup(popup_95148fc5ce018064d0b3aabd0f0f1aee)
+        ;
+
+        
+    
+    
+            marker_e9bf9b10b355c7fb028a0b0e584f3174.bindTooltip(
+                `<div>
+                     $1,000,116 - New-York
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_e9bf9b10b355c7fb028a0b0e584f3174.setIcon(icon_c8d05e95e3f7ff6a9479e7883de159dc);
+            
+    
+            var marker_37b90fa63d87f68db4cc804e2f360b6d = L.marker(
+                [40.62280230146617, -73.960722335403],
+                {
+}
+            ).addTo(marker_cluster_e95f0e8363d93041095756666a66a3bc);
+        
+    
+            var icon_f994a8bd7e06d07c8a731c04752e5d07 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "home",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_a509d3f96c043d6072e11f3ac900ca1d = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_853e42bd8fa23c201485910467a6d430 = $(`<div id="html_853e42bd8fa23c201485910467a6d430" style="width: 100.0%; height: 100.0%;">             <div style="width: 250px;">                 <h3 style="color: red; margin: 5px 0;">🏠 New-York</h3>                 <p><strong>Price:</strong> $1,059,324</p>                 <p><strong>Address:</strong> 585 Cedar St, New-York</p>                 <p><strong>Details:</strong> 1 bd, 1 ba, 2097 sqft</p>                 <p><strong>Date:</strong> 2025-08-22</p>             </div>             </div>`)[0];
+                popup_a509d3f96c043d6072e11f3ac900ca1d.setContent(html_853e42bd8fa23c201485910467a6d430);
+            
+        
+
+        marker_37b90fa63d87f68db4cc804e2f360b6d.bindPopup(popup_a509d3f96c043d6072e11f3ac900ca1d)
+        ;
+
+        
+    
+    
+            marker_37b90fa63d87f68db4cc804e2f360b6d.bindTooltip(
+                `<div>
+                     $1,059,324 - New-York
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_37b90fa63d87f68db4cc804e2f360b6d.setIcon(icon_f994a8bd7e06d07c8a731c04752e5d07);
+            
+    
+            var marker_67c26054e883d7152d755a35d95087ad = L.marker(
+                [40.647471277121085, -73.96163372413423],
+                {
+}
+            ).addTo(marker_cluster_e95f0e8363d93041095756666a66a3bc);
+        
+    
+            var icon_107106e21c0143e257f5ab0d5eb74255 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "home",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_fa80e0329edd1c7ac9fa59e05fb9f91a = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_fdb0082f38e8234f3af0ccf8ceae5727 = $(`<div id="html_fdb0082f38e8234f3af0ccf8ceae5727" style="width: 100.0%; height: 100.0%;">             <div style="width: 250px;">                 <h3 style="color: orange; margin: 5px 0;">🏠 New-York</h3>                 <p><strong>Price:</strong> $947,942</p>                 <p><strong>Address:</strong> 640 Main St, New-York</p>                 <p><strong>Details:</strong> 2 bd, 4 ba, 2861 sqft</p>                 <p><strong>Date:</strong> 2025-08-22</p>             </div>             </div>`)[0];
+                popup_fa80e0329edd1c7ac9fa59e05fb9f91a.setContent(html_fdb0082f38e8234f3af0ccf8ceae5727);
+            
+        
+
+        marker_67c26054e883d7152d755a35d95087ad.bindPopup(popup_fa80e0329edd1c7ac9fa59e05fb9f91a)
+        ;
+
+        
+    
+    
+            marker_67c26054e883d7152d755a35d95087ad.bindTooltip(
+                `<div>
+                     $947,942 - New-York
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_67c26054e883d7152d755a35d95087ad.setIcon(icon_107106e21c0143e257f5ab0d5eb74255);
+            
+    
+            var marker_78eaa93de51481b302f06331e9425e42 = L.marker(
+                [40.76085110539983, -74.06059884755881],
+                {
+}
+            ).addTo(marker_cluster_e95f0e8363d93041095756666a66a3bc);
+        
+    
+            var icon_699aa50452b04c0ee85e2e3e3f0655c2 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "home",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_3dfa2a64782812d80bf9911b47431303 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_99d0ba8aa610be6a4d90de71dbf0cf38 = $(`<div id="html_99d0ba8aa610be6a4d90de71dbf0cf38" style="width: 100.0%; height: 100.0%;">             <div style="width: 250px;">                 <h3 style="color: orange; margin: 5px 0;">🏠 New-York</h3>                 <p><strong>Price:</strong> $644,932</p>                 <p><strong>Address:</strong> 953 Cedar St, New-York</p>                 <p><strong>Details:</strong> 5 bd, 2 ba, 1782 sqft</p>                 <p><strong>Date:</strong> 2025-08-22</p>             </div>             </div>`)[0];
+                popup_3dfa2a64782812d80bf9911b47431303.setContent(html_99d0ba8aa610be6a4d90de71dbf0cf38);
+            
+        
+
+        marker_78eaa93de51481b302f06331e9425e42.bindPopup(popup_3dfa2a64782812d80bf9911b47431303)
+        ;
+
+        
+    
+    
+            marker_78eaa93de51481b302f06331e9425e42.bindTooltip(
+                `<div>
+                     $644,932 - New-York
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_78eaa93de51481b302f06331e9425e42.setIcon(icon_699aa50452b04c0ee85e2e3e3f0655c2);
+            
+    
+            var marker_6e2c9e39fd2e7b4fa12349d9893bac27 = L.marker(
+                [34.082570972841154, -118.16806869072894],
+                {
+}
+            ).addTo(marker_cluster_e95f0e8363d93041095756666a66a3bc);
+        
+    
+            var icon_c7584b114abcd3ac81d404d17d37a04c = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "home",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_fff80b034a97cf61df09b8232bd7ee6e = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_d5d5d6716e4f5cd569403e34d49dc0c8 = $(`<div id="html_d5d5d6716e4f5cd569403e34d49dc0c8" style="width: 100.0%; height: 100.0%;">             <div style="width: 250px;">                 <h3 style="color: green; margin: 5px 0;">🏠 Los-Angeles</h3>                 <p><strong>Price:</strong> $383,229</p>                 <p><strong>Address:</strong> 600 Cedar St, Los-Angeles</p>                 <p><strong>Details:</strong> 4 bd, 1 ba, 2146 sqft</p>                 <p><strong>Date:</strong> 2025-08-22</p>             </div>             </div>`)[0];
+                popup_fff80b034a97cf61df09b8232bd7ee6e.setContent(html_d5d5d6716e4f5cd569403e34d49dc0c8);
+            
+        
+
+        marker_6e2c9e39fd2e7b4fa12349d9893bac27.bindPopup(popup_fff80b034a97cf61df09b8232bd7ee6e)
+        ;
+
+        
+    
+    
+            marker_6e2c9e39fd2e7b4fa12349d9893bac27.bindTooltip(
+                `<div>
+                     $383,229 - Los-Angeles
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_6e2c9e39fd2e7b4fa12349d9893bac27.setIcon(icon_c7584b114abcd3ac81d404d17d37a04c);
+            
+    
+            var marker_a9886b1b3be1ca8edb5b1b808e32c916 = L.marker(
+                [34.02040437315867, -118.19740801996555],
+                {
+}
+            ).addTo(marker_cluster_e95f0e8363d93041095756666a66a3bc);
+        
+    
+            var icon_c0d222742dcafb3d5a719fb96b498d90 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "home",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_113e96b59f069602cf8257f8a07f64bc = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_72983e038e07ad3bf3b2be067a9030d5 = $(`<div id="html_72983e038e07ad3bf3b2be067a9030d5" style="width: 100.0%; height: 100.0%;">             <div style="width: 250px;">                 <h3 style="color: orange; margin: 5px 0;">🏠 Los-Angeles</h3>                 <p><strong>Price:</strong> $814,083</p>                 <p><strong>Address:</strong> 793 Oak St, Los-Angeles</p>                 <p><strong>Details:</strong> 3 bd, 1 ba, 2422 sqft</p>                 <p><strong>Date:</strong> 2025-08-22</p>             </div>             </div>`)[0];
+                popup_113e96b59f069602cf8257f8a07f64bc.setContent(html_72983e038e07ad3bf3b2be067a9030d5);
+            
+        
+
+        marker_a9886b1b3be1ca8edb5b1b808e32c916.bindPopup(popup_113e96b59f069602cf8257f8a07f64bc)
+        ;
+
+        
+    
+    
+            marker_a9886b1b3be1ca8edb5b1b808e32c916.bindTooltip(
+                `<div>
+                     $814,083 - Los-Angeles
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_a9886b1b3be1ca8edb5b1b808e32c916.setIcon(icon_c0d222742dcafb3d5a719fb96b498d90);
+            
+    
+            var marker_c44f212552e57d54a0440afd1e6814a7 = L.marker(
+                [34.13033587157616, -118.17981907716047],
+                {
+}
+            ).addTo(marker_cluster_e95f0e8363d93041095756666a66a3bc);
+        
+    
+            var icon_f6810cbf621f244a643bb18ac115bba4 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "home",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_120109395e8c3ca1554739e2af199f72 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_d8454c70aefa88d087a46460fcfbc175 = $(`<div id="html_d8454c70aefa88d087a46460fcfbc175" style="width: 100.0%; height: 100.0%;">             <div style="width: 250px;">                 <h3 style="color: orange; margin: 5px 0;">🏠 Los-Angeles</h3>                 <p><strong>Price:</strong> $659,556</p>                 <p><strong>Address:</strong> 740 Maple St, Los-Angeles</p>                 <p><strong>Details:</strong> 1 bd, 2 ba, 1880 sqft</p>                 <p><strong>Date:</strong> 2025-08-22</p>             </div>             </div>`)[0];
+                popup_120109395e8c3ca1554739e2af199f72.setContent(html_d8454c70aefa88d087a46460fcfbc175);
+            
+        
+
+        marker_c44f212552e57d54a0440afd1e6814a7.bindPopup(popup_120109395e8c3ca1554739e2af199f72)
+        ;
+
+        
+    
+    
+            marker_c44f212552e57d54a0440afd1e6814a7.bindTooltip(
+                `<div>
+                     $659,556 - Los-Angeles
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_c44f212552e57d54a0440afd1e6814a7.setIcon(icon_f6810cbf621f244a643bb18ac115bba4);
+            
+    
+            var marker_c4a4fd3976e3c17e9171a5aeb6e2daff = L.marker(
+                [34.096502783406216, -118.21546649013317],
+                {
+}
+            ).addTo(marker_cluster_e95f0e8363d93041095756666a66a3bc);
+        
+    
+            var icon_b859d73d563908311d448f45096653d7 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "home",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_ed135ccda70bd80ad2bf2bb56c62ca46 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_5aa51c5501ce074f0eebe2723d35fd1b = $(`<div id="html_5aa51c5501ce074f0eebe2723d35fd1b" style="width: 100.0%; height: 100.0%;">             <div style="width: 250px;">                 <h3 style="color: orange; margin: 5px 0;">🏠 Los-Angeles</h3>                 <p><strong>Price:</strong> $653,102</p>                 <p><strong>Address:</strong> 851 Main St, Los-Angeles</p>                 <p><strong>Details:</strong> 4 bd, 4 ba, 2824 sqft</p>                 <p><strong>Date:</strong> 2025-08-22</p>             </div>             </div>`)[0];
+                popup_ed135ccda70bd80ad2bf2bb56c62ca46.setContent(html_5aa51c5501ce074f0eebe2723d35fd1b);
+            
+        
+
+        marker_c4a4fd3976e3c17e9171a5aeb6e2daff.bindPopup(popup_ed135ccda70bd80ad2bf2bb56c62ca46)
+        ;
+
+        
+    
+    
+            marker_c4a4fd3976e3c17e9171a5aeb6e2daff.bindTooltip(
+                `<div>
+                     $653,102 - Los-Angeles
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_c4a4fd3976e3c17e9171a5aeb6e2daff.setIcon(icon_b859d73d563908311d448f45096653d7);
+            
+    
+            var marker_6a8d6b186d0eade21ac08d661c43056d = L.marker(
+                [34.14057409192159, -118.30666410304808],
+                {
+}
+            ).addTo(marker_cluster_e95f0e8363d93041095756666a66a3bc);
+        
+    
+            var icon_e30a1b7a837ba9aa0462a287bb02cb3e = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "home",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_95211891a1b0b5ff7e7014dd0e6ceec8 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_650d9a654f4b0c45b2aaa8586b829dcd = $(`<div id="html_650d9a654f4b0c45b2aaa8586b829dcd" style="width: 100.0%; height: 100.0%;">             <div style="width: 250px;">                 <h3 style="color: red; margin: 5px 0;">🏠 Los-Angeles</h3>                 <p><strong>Price:</strong> $1,059,180</p>                 <p><strong>Address:</strong> 605 Main St, Los-Angeles</p>                 <p><strong>Details:</strong> 1 bd, 4 ba, 1764 sqft</p>                 <p><strong>Date:</strong> 2025-08-22</p>             </div>             </div>`)[0];
+                popup_95211891a1b0b5ff7e7014dd0e6ceec8.setContent(html_650d9a654f4b0c45b2aaa8586b829dcd);
+            
+        
+
+        marker_6a8d6b186d0eade21ac08d661c43056d.bindPopup(popup_95211891a1b0b5ff7e7014dd0e6ceec8)
+        ;
+
+        
+    
+    
+            marker_6a8d6b186d0eade21ac08d661c43056d.bindTooltip(
+                `<div>
+                     $1,059,180 - Los-Angeles
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_6a8d6b186d0eade21ac08d661c43056d.setIcon(icon_e30a1b7a837ba9aa0462a287bb02cb3e);
+            
+    
+            var marker_4971d17108ce0f668c302e2fd19a3789 = L.marker(
+                [33.97923616718112, -118.23200704705944],
+                {
+}
+            ).addTo(marker_cluster_e95f0e8363d93041095756666a66a3bc);
+        
+    
+            var icon_de030c51768a7a86177f344ca7283c1f = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "home",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_a0e2c7821469b2dd31ce2b5fe5c87c05 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_d0dc373b48e32b1d1b7b103840044561 = $(`<div id="html_d0dc373b48e32b1d1b7b103840044561" style="width: 100.0%; height: 100.0%;">             <div style="width: 250px;">                 <h3 style="color: orange; margin: 5px 0;">🏠 Los-Angeles</h3>                 <p><strong>Price:</strong> $934,352</p>                 <p><strong>Address:</strong> 286 Oak St, Los-Angeles</p>                 <p><strong>Details:</strong> 3 bd, 3 ba, 1928 sqft</p>                 <p><strong>Date:</strong> 2025-08-22</p>             </div>             </div>`)[0];
+                popup_a0e2c7821469b2dd31ce2b5fe5c87c05.setContent(html_d0dc373b48e32b1d1b7b103840044561);
+            
+        
+
+        marker_4971d17108ce0f668c302e2fd19a3789.bindPopup(popup_a0e2c7821469b2dd31ce2b5fe5c87c05)
+        ;
+
+        
+    
+    
+            marker_4971d17108ce0f668c302e2fd19a3789.bindTooltip(
+                `<div>
+                     $934,352 - Los-Angeles
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_4971d17108ce0f668c302e2fd19a3789.setIcon(icon_de030c51768a7a86177f344ca7283c1f);
+            
+    
+            var marker_891f8f412d487729f613e2584f77ae3f = L.marker(
+                [34.00371168042928, -118.18177472850203],
+                {
+}
+            ).addTo(marker_cluster_e95f0e8363d93041095756666a66a3bc);
+        
+    
+            var icon_a5a59a8a4eebad433fb16ce80c8fd9e6 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "home",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_1d4f59d4da8d3b36c2946a6532c3acfc = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_f09c84dffda1628135b697c4763a8532 = $(`<div id="html_f09c84dffda1628135b697c4763a8532" style="width: 100.0%; height: 100.0%;">             <div style="width: 250px;">                 <h3 style="color: red; margin: 5px 0;">🏠 Los-Angeles</h3>                 <p><strong>Price:</strong> $1,071,717</p>                 <p><strong>Address:</strong> 376 Oak St, Los-Angeles</p>                 <p><strong>Details:</strong> 3 bd, 1 ba, 1856 sqft</p>                 <p><strong>Date:</strong> 2025-08-22</p>             </div>             </div>`)[0];
+                popup_1d4f59d4da8d3b36c2946a6532c3acfc.setContent(html_f09c84dffda1628135b697c4763a8532);
+            
+        
+
+        marker_891f8f412d487729f613e2584f77ae3f.bindPopup(popup_1d4f59d4da8d3b36c2946a6532c3acfc)
+        ;
+
+        
+    
+    
+            marker_891f8f412d487729f613e2584f77ae3f.bindTooltip(
+                `<div>
+                     $1,071,717 - Los-Angeles
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_891f8f412d487729f613e2584f77ae3f.setIcon(icon_a5a59a8a4eebad433fb16ce80c8fd9e6);
+            
+    
+            var marker_7152cd4fe25465c9325f50ab958dfb10 = L.marker(
+                [34.061741953859595, -118.25321858562788],
+                {
+}
+            ).addTo(marker_cluster_e95f0e8363d93041095756666a66a3bc);
+        
+    
+            var icon_40dfb0305c5ae95def4c2e69c09df019 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "home",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_2ab9104bb76fea694947e9c72cb7b7cf = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_b6d61b21ff3d8ec05ce7c4233e7af61e = $(`<div id="html_b6d61b21ff3d8ec05ce7c4233e7af61e" style="width: 100.0%; height: 100.0%;">             <div style="width: 250px;">                 <h3 style="color: orange; margin: 5px 0;">🏠 Los-Angeles</h3>                 <p><strong>Price:</strong> $746,325</p>                 <p><strong>Address:</strong> 212 Oak St, Los-Angeles</p>                 <p><strong>Details:</strong> 2 bd, 3 ba, 1217 sqft</p>                 <p><strong>Date:</strong> 2025-08-22</p>             </div>             </div>`)[0];
+                popup_2ab9104bb76fea694947e9c72cb7b7cf.setContent(html_b6d61b21ff3d8ec05ce7c4233e7af61e);
+            
+        
+
+        marker_7152cd4fe25465c9325f50ab958dfb10.bindPopup(popup_2ab9104bb76fea694947e9c72cb7b7cf)
+        ;
+
+        
+    
+    
+            marker_7152cd4fe25465c9325f50ab958dfb10.bindTooltip(
+                `<div>
+                     $746,325 - Los-Angeles
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_7152cd4fe25465c9325f50ab958dfb10.setIcon(icon_40dfb0305c5ae95def4c2e69c09df019);
+            
+    
+            var marker_d365677e469be06b123d867d96a597e0 = L.marker(
+                [34.098059606436166, -118.22902220835975],
+                {
+}
+            ).addTo(marker_cluster_e95f0e8363d93041095756666a66a3bc);
+        
+    
+            var icon_1f2662692a49034f7c1b6eab2af281ae = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "home",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_723e9ce69fb8955224f8661aa2545e35 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_d4bd106892d349232ae782f417b371da = $(`<div id="html_d4bd106892d349232ae782f417b371da" style="width: 100.0%; height: 100.0%;">             <div style="width: 250px;">                 <h3 style="color: orange; margin: 5px 0;">🏠 Los-Angeles</h3>                 <p><strong>Price:</strong> $866,494</p>                 <p><strong>Address:</strong> 922 Oak St, Los-Angeles</p>                 <p><strong>Details:</strong> 1 bd, 4 ba, 1367 sqft</p>                 <p><strong>Date:</strong> 2025-08-22</p>             </div>             </div>`)[0];
+                popup_723e9ce69fb8955224f8661aa2545e35.setContent(html_d4bd106892d349232ae782f417b371da);
+            
+        
+
+        marker_d365677e469be06b123d867d96a597e0.bindPopup(popup_723e9ce69fb8955224f8661aa2545e35)
+        ;
+
+        
+    
+    
+            marker_d365677e469be06b123d867d96a597e0.bindTooltip(
+                `<div>
+                     $866,494 - Los-Angeles
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_d365677e469be06b123d867d96a597e0.setIcon(icon_1f2662692a49034f7c1b6eab2af281ae);
+            
+    
+            var marker_90825bcde14cf2d47e39f6f384401dac = L.marker(
+                [34.06233423491407, -118.18386845316329],
+                {
+}
+            ).addTo(marker_cluster_e95f0e8363d93041095756666a66a3bc);
+        
+    
+            var icon_065ad3ae542705996a455be6016b91a6 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "home",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_1f60dc0948f8c54e161dbd742eeab589 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_3330dd39b842b748854727843552d970 = $(`<div id="html_3330dd39b842b748854727843552d970" style="width: 100.0%; height: 100.0%;">             <div style="width: 250px;">                 <h3 style="color: red; margin: 5px 0;">🏠 Los-Angeles</h3>                 <p><strong>Price:</strong> $1,199,762</p>                 <p><strong>Address:</strong> 160 Oak St, Los-Angeles</p>                 <p><strong>Details:</strong> 1 bd, 1 ba, 2402 sqft</p>                 <p><strong>Date:</strong> 2025-08-22</p>             </div>             </div>`)[0];
+                popup_1f60dc0948f8c54e161dbd742eeab589.setContent(html_3330dd39b842b748854727843552d970);
+            
+        
+
+        marker_90825bcde14cf2d47e39f6f384401dac.bindPopup(popup_1f60dc0948f8c54e161dbd742eeab589)
+        ;
+
+        
+    
+    
+            marker_90825bcde14cf2d47e39f6f384401dac.bindTooltip(
+                `<div>
+                     $1,199,762 - Los-Angeles
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_90825bcde14cf2d47e39f6f384401dac.setIcon(icon_065ad3ae542705996a455be6016b91a6);
+            
+    
+            var marker_955cee8b538a5300b3c97e80110d4404 = L.marker(
+                [34.0035385069422, -118.31165258954017],
+                {
+}
+            ).addTo(marker_cluster_e95f0e8363d93041095756666a66a3bc);
+        
+    
+            var icon_2148bd78c131ac507011b2485c566e1a = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "home",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_f016d1bb7e6aef7a264c7fa836f1a42b = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_dbe46253fd0a1e7d02f0b8464f090a38 = $(`<div id="html_dbe46253fd0a1e7d02f0b8464f090a38" style="width: 100.0%; height: 100.0%;">             <div style="width: 250px;">                 <h3 style="color: green; margin: 5px 0;">🏠 Los-Angeles</h3>                 <p><strong>Price:</strong> $330,672</p>                 <p><strong>Address:</strong> 710 Cedar St, Los-Angeles</p>                 <p><strong>Details:</strong> 1 bd, 4 ba, 2376 sqft</p>                 <p><strong>Date:</strong> 2025-08-22</p>             </div>             </div>`)[0];
+                popup_f016d1bb7e6aef7a264c7fa836f1a42b.setContent(html_dbe46253fd0a1e7d02f0b8464f090a38);
+            
+        
+
+        marker_955cee8b538a5300b3c97e80110d4404.bindPopup(popup_f016d1bb7e6aef7a264c7fa836f1a42b)
+        ;
+
+        
+    
+    
+            marker_955cee8b538a5300b3c97e80110d4404.bindTooltip(
+                `<div>
+                     $330,672 - Los-Angeles
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_955cee8b538a5300b3c97e80110d4404.setIcon(icon_2148bd78c131ac507011b2485c566e1a);
+            
+    
+            var marker_874eae2369402f96ca7bebf31308b5bf = L.marker(
+                [34.01053416206362, -118.31030981469218],
+                {
+}
+            ).addTo(marker_cluster_e95f0e8363d93041095756666a66a3bc);
+        
+    
+            var icon_e0807c5c563e0c5ba4965b76fce34ee9 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "home",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_e4674b43aadc1a03c18aa9fe701162ed = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_cab3e98f651c0183c2ed39c6e875146f = $(`<div id="html_cab3e98f651c0183c2ed39c6e875146f" style="width: 100.0%; height: 100.0%;">             <div style="width: 250px;">                 <h3 style="color: orange; margin: 5px 0;">🏠 Los-Angeles</h3>                 <p><strong>Price:</strong> $979,090</p>                 <p><strong>Address:</strong> 547 Maple St, Los-Angeles</p>                 <p><strong>Details:</strong> 2 bd, 2 ba, 2541 sqft</p>                 <p><strong>Date:</strong> 2025-08-22</p>             </div>             </div>`)[0];
+                popup_e4674b43aadc1a03c18aa9fe701162ed.setContent(html_cab3e98f651c0183c2ed39c6e875146f);
+            
+        
+
+        marker_874eae2369402f96ca7bebf31308b5bf.bindPopup(popup_e4674b43aadc1a03c18aa9fe701162ed)
+        ;
+
+        
+    
+    
+            marker_874eae2369402f96ca7bebf31308b5bf.bindTooltip(
+                `<div>
+                     $979,090 - Los-Angeles
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_874eae2369402f96ca7bebf31308b5bf.setIcon(icon_e0807c5c563e0c5ba4965b76fce34ee9);
+            
+    
+            var marker_065c035edc5b3a93da36204e1c83be3a = L.marker(
+                [34.05421560290923, -118.32147298893817],
+                {
+}
+            ).addTo(marker_cluster_e95f0e8363d93041095756666a66a3bc);
+        
+    
+            var icon_9a614b9b10a84088bcd78e532821ca95 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "home",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_bb5aa1d3ce80cdb55aa72c4df332f116 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_f658fd1ea68064d464dd1184fc805de4 = $(`<div id="html_f658fd1ea68064d464dd1184fc805de4" style="width: 100.0%; height: 100.0%;">             <div style="width: 250px;">                 <h3 style="color: orange; margin: 5px 0;">🏠 Los-Angeles</h3>                 <p><strong>Price:</strong> $959,703</p>                 <p><strong>Address:</strong> 349 Cedar St, Los-Angeles</p>                 <p><strong>Details:</strong> 5 bd, 4 ba, 1713 sqft</p>                 <p><strong>Date:</strong> 2025-08-22</p>             </div>             </div>`)[0];
+                popup_bb5aa1d3ce80cdb55aa72c4df332f116.setContent(html_f658fd1ea68064d464dd1184fc805de4);
+            
+        
+
+        marker_065c035edc5b3a93da36204e1c83be3a.bindPopup(popup_bb5aa1d3ce80cdb55aa72c4df332f116)
+        ;
+
+        
+    
+    
+            marker_065c035edc5b3a93da36204e1c83be3a.bindTooltip(
+                `<div>
+                     $959,703 - Los-Angeles
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_065c035edc5b3a93da36204e1c83be3a.setIcon(icon_9a614b9b10a84088bcd78e532821ca95);
+            
+    
+            var marker_601a27f4358b4e6a929cf81d1a44d2c7 = L.marker(
+                [34.14127210139475, -118.20426280947693],
+                {
+}
+            ).addTo(marker_cluster_e95f0e8363d93041095756666a66a3bc);
+        
+    
+            var icon_23516fb59253cad72352539eba57a6b9 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "home",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_8a38b1951db365a09d900e14fffe5343 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_c16bcb8b184a2cad2d8839b9d70a3341 = $(`<div id="html_c16bcb8b184a2cad2d8839b9d70a3341" style="width: 100.0%; height: 100.0%;">             <div style="width: 250px;">                 <h3 style="color: orange; margin: 5px 0;">🏠 Los-Angeles</h3>                 <p><strong>Price:</strong> $744,125</p>                 <p><strong>Address:</strong> 846 Main St, Los-Angeles</p>                 <p><strong>Details:</strong> 4 bd, 4 ba, 2431 sqft</p>                 <p><strong>Date:</strong> 2025-08-22</p>             </div>             </div>`)[0];
+                popup_8a38b1951db365a09d900e14fffe5343.setContent(html_c16bcb8b184a2cad2d8839b9d70a3341);
+            
+        
+
+        marker_601a27f4358b4e6a929cf81d1a44d2c7.bindPopup(popup_8a38b1951db365a09d900e14fffe5343)
+        ;
+
+        
+    
+    
+            marker_601a27f4358b4e6a929cf81d1a44d2c7.bindTooltip(
+                `<div>
+                     $744,125 - Los-Angeles
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_601a27f4358b4e6a929cf81d1a44d2c7.setIcon(icon_23516fb59253cad72352539eba57a6b9);
+            
+    
+            var marker_7faeed71e1d63f105e79c33f9aa97010 = L.marker(
+                [41.870933400998375, -87.61107692324315],
+                {
+}
+            ).addTo(marker_cluster_e95f0e8363d93041095756666a66a3bc);
+        
+    
+            var icon_f7e541cebb8fc5dc9861fe30f6166040 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "home",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_cde5cb672f866e8e5478d341a71d0206 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_d130ee2fe6d5ffa04bf63305439b6cf0 = $(`<div id="html_d130ee2fe6d5ffa04bf63305439b6cf0" style="width: 100.0%; height: 100.0%;">             <div style="width: 250px;">                 <h3 style="color: orange; margin: 5px 0;">🏠 Chicago</h3>                 <p><strong>Price:</strong> $625,119</p>                 <p><strong>Address:</strong> 814 Maple St, Chicago</p>                 <p><strong>Details:</strong> 2 bd, 2 ba, 2881 sqft</p>                 <p><strong>Date:</strong> 2025-08-22</p>             </div>             </div>`)[0];
+                popup_cde5cb672f866e8e5478d341a71d0206.setContent(html_d130ee2fe6d5ffa04bf63305439b6cf0);
+            
+        
+
+        marker_7faeed71e1d63f105e79c33f9aa97010.bindPopup(popup_cde5cb672f866e8e5478d341a71d0206)
+        ;
+
+        
+    
+    
+            marker_7faeed71e1d63f105e79c33f9aa97010.bindTooltip(
+                `<div>
+                     $625,119 - Chicago
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_7faeed71e1d63f105e79c33f9aa97010.setIcon(icon_f7e541cebb8fc5dc9861fe30f6166040);
+            
+    
+            var marker_5031dd0eebab14a0bd408b665b494d56 = L.marker(
+                [41.93625955154209, -87.60362344386976],
+                {
+}
+            ).addTo(marker_cluster_e95f0e8363d93041095756666a66a3bc);
+        
+    
+            var icon_647849e9faee8082886f35f883dea10f = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "home",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_836da4222c9db21b85feaa3eedc062a5 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_cc21de215649ab3228e2146e378defb0 = $(`<div id="html_cc21de215649ab3228e2146e378defb0" style="width: 100.0%; height: 100.0%;">             <div style="width: 250px;">                 <h3 style="color: orange; margin: 5px 0;">🏠 Chicago</h3>                 <p><strong>Price:</strong> $594,772</p>                 <p><strong>Address:</strong> 872 Oak St, Chicago</p>                 <p><strong>Details:</strong> 2 bd, 1 ba, 1686 sqft</p>                 <p><strong>Date:</strong> 2025-08-22</p>             </div>             </div>`)[0];
+                popup_836da4222c9db21b85feaa3eedc062a5.setContent(html_cc21de215649ab3228e2146e378defb0);
+            
+        
+
+        marker_5031dd0eebab14a0bd408b665b494d56.bindPopup(popup_836da4222c9db21b85feaa3eedc062a5)
+        ;
+
+        
+    
+    
+            marker_5031dd0eebab14a0bd408b665b494d56.bindTooltip(
+                `<div>
+                     $594,772 - Chicago
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_5031dd0eebab14a0bd408b665b494d56.setIcon(icon_647849e9faee8082886f35f883dea10f);
+            
+    
+            var marker_f3c81018413ec71c8f17575ac65401d5 = L.marker(
+                [41.85083924015226, -87.69851591891745],
+                {
+}
+            ).addTo(marker_cluster_e95f0e8363d93041095756666a66a3bc);
+        
+    
+            var icon_e3f2890161b96f9e2cd0473e4ea7eed8 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "home",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_945a07fc884150a28ae3fd4f5d4bc177 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_b4e9856be1dbf230092e0ee4d804311c = $(`<div id="html_b4e9856be1dbf230092e0ee4d804311c" style="width: 100.0%; height: 100.0%;">             <div style="width: 250px;">                 <h3 style="color: orange; margin: 5px 0;">🏠 Chicago</h3>                 <p><strong>Price:</strong> $642,463</p>                 <p><strong>Address:</strong> 616 Main St, Chicago</p>                 <p><strong>Details:</strong> 4 bd, 3 ba, 2996 sqft</p>                 <p><strong>Date:</strong> 2025-08-22</p>             </div>             </div>`)[0];
+                popup_945a07fc884150a28ae3fd4f5d4bc177.setContent(html_b4e9856be1dbf230092e0ee4d804311c);
+            
+        
+
+        marker_f3c81018413ec71c8f17575ac65401d5.bindPopup(popup_945a07fc884150a28ae3fd4f5d4bc177)
+        ;
+
+        
+    
+    
+            marker_f3c81018413ec71c8f17575ac65401d5.bindTooltip(
+                `<div>
+                     $642,463 - Chicago
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_f3c81018413ec71c8f17575ac65401d5.setIcon(icon_e3f2890161b96f9e2cd0473e4ea7eed8);
+            
+    
+            var marker_3bb29229756aa0e8e3609b46560320de = L.marker(
+                [41.95794960041562, -87.71332989673155],
+                {
+}
+            ).addTo(marker_cluster_e95f0e8363d93041095756666a66a3bc);
+        
+    
+            var icon_3b07a02a401180759e3611e803efbafa = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "home",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_17e456ae8ec2bce3e24bc367baba0905 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_fe69c673209e7c675fc984031db4acd9 = $(`<div id="html_fe69c673209e7c675fc984031db4acd9" style="width: 100.0%; height: 100.0%;">             <div style="width: 250px;">                 <h3 style="color: orange; margin: 5px 0;">🏠 Chicago</h3>                 <p><strong>Price:</strong> $634,296</p>                 <p><strong>Address:</strong> 833 Maple St, Chicago</p>                 <p><strong>Details:</strong> 1 bd, 4 ba, 1185 sqft</p>                 <p><strong>Date:</strong> 2025-08-22</p>             </div>             </div>`)[0];
+                popup_17e456ae8ec2bce3e24bc367baba0905.setContent(html_fe69c673209e7c675fc984031db4acd9);
+            
+        
+
+        marker_3bb29229756aa0e8e3609b46560320de.bindPopup(popup_17e456ae8ec2bce3e24bc367baba0905)
+        ;
+
+        
+    
+    
+            marker_3bb29229756aa0e8e3609b46560320de.bindTooltip(
+                `<div>
+                     $634,296 - Chicago
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_3bb29229756aa0e8e3609b46560320de.setIcon(icon_3b07a02a401180759e3611e803efbafa);
+            
+    
+            marker_cluster_e95f0e8363d93041095756666a66a3bc.addTo(map_b83357015957224affc4657534492c4c);
+        
+    
+            var heat_map_3312cf9491fe5b1f29695df58c88720c = L.heatLayer(
+                [[40.73893436356945, -73.9432920013041, 1.095524], [40.69848199458576, -74.04771896626582, 0.74848], [40.66857978120843, -73.94367115707121, 1.3359], [40.72294596203878, -73.94547586584126, 2.174282], [40.734788058300204, -74.07886663859827, 1.979334], [40.66993182173229, -74.00838463703623, 2.159872], [40.78400097166941, -73.95729426001853, 1.12458], [40.77004699149937, -73.9090400758899, 2.365104], [40.70844713955587, -74.08547620392713, 2.000232], [40.64588274027699, -73.94614425003323, 2.118648], [40.75988328913721, -73.92152034105389, 1.895884], [40.66588380808109, -74.08298928355899, 1.289864], [34.113750512849016, -118.17411430605699, 0.766458], [34.06935533063482, -118.15684502891268, 1.628166], [34.14512589655728, -118.25459511123715, 1.319112], [34.143261441159424, -118.31651430878689, 1.306204], [34.03240375450086, -118.2834872110647, 2.11836], [34.00695006348039, -118.23754171341486, 1.868704], [33.99492232955605, -118.1455930859252, 2.143434], [33.95487182652895, -118.33969694868337, 1.49265], [34.037175438520464, -118.2523875625286, 1.732988], [33.979434338144316, -118.28966167124872, 2.399524], [34.14212439140511, -118.30551187387587, 0.661344], [34.13180265329837, -118.25423431887651, 1.95818], [33.98321768384292, -118.31188303473485, 1.919406], [34.103538042574144, -118.16954944965838, 1.48825], [41.95981111616563, -87.71918328575185, 1.250238], [41.83156334314402, -87.56912377056028, 1.189544], [41.81425584546478, -87.56102684621514, 1.284926], [41.85596257255297, -87.55167586864333, 1.268592]],
+                {
+  "minOpacity": 0.2,
+  "maxZoom": 18,
+  "radius": 20,
+  "blur": 15,
+  "gradient": {
+  0.4: "blue",
+  0.65: "lime",
+  1: "red",
+},
+}
+            );
+        
+    
+            heat_map_3312cf9491fe5b1f29695df58c88720c.addTo(map_b83357015957224affc4657534492c4c);
+        
+    
+            var measure_control_6a9156f689e006db13f558475640a610 = new L.Control.Measure(
+                {
+  "position": "topright",
+  "primaryLengthUnit": "meters",
+  "secondaryLengthUnit": "miles",
+  "primaryAreaUnit": "sqmeters",
+  "secondaryAreaUnit": "acres",
+});
+            map_b83357015957224affc4657534492c4c.addControl(measure_control_6a9156f689e006db13f558475640a610);
+
+            // Workaround for using this plugin with Leaflet>=1.8.0
+            // https://github.com/ljagis/leaflet-measure/issues/171
+            L.Control.Measure.include({
+                _setCaptureMarkerIcon: function () {
+                    // disable autopan
+                    this._captureMarker.options.autoPanOnFocus = false;
+                    // default function
+                    this._captureMarker.setIcon(
+                        L.divIcon({
+                            iconSize: this._map.getSize().multiplyBy(2)
+                        })
+                    );
+                },
+            });
+
+        
+    
+            L.control.fullscreen(
+                {
+  "position": "topleft",
+  "title": "Full Screen",
+  "titleCancel": "Exit Full Screen",
+  "forceSeparateButton": false,
+}
+            ).addTo(map_b83357015957224affc4657534492c4c);
+        
+</script>
+</html>
